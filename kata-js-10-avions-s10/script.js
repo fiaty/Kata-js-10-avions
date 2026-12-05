@@ -23,6 +23,8 @@ function pilotesEtVillesDepart() {
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
 function volsOsloParis() {
+    return vols.filter(vol => vol.villeDep==="Oslo" && vol.villeAr==="Paris" && vol.heureDep < 18);
+    
 
 }
 
@@ -33,10 +35,12 @@ function volsOsloParis() {
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
 function trouverPilote(numPil) {
+    return pilotes.find(pilote => pilote.numPil === numPil)
 
 }
 
 function trouverAvion(numAvion) {
+    return avions.find(avion => avion.numAvion === numAvion)
 
 }
 
@@ -45,6 +49,9 @@ function trouverAvion(numAvion) {
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
 function villesDepartPilotesNice() {
+    return vols.filter(vol =>trouverPilote(vol.numPil).adresse ==="Nice")
+               .map(vol => vol.villeDep)
+               
 
 }
 
@@ -65,6 +72,12 @@ function dureeMoyenneVersParis() {
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
+    return pilotes.map(pilote=>{
+        return {
+            nomPil: pilote.nomPil,
+            nbsVols: vols.filter(vol => vol.numpil===pilote.numPil).length
+        }
+    })
 
 }
 
@@ -82,6 +95,12 @@ function pilotesAvionsDeParis() {
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
+    return avions.map(avion => {
+        return {
+            nomAvion: avion.nomAvion,
+            nbVols: vols.filter(vol => vol.numAvion === avion.numAvion).length
+        }
+    })
 
 }
 
